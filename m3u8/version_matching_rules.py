@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from typing import List, Type
 
 from m3u8 import protocol
 
@@ -102,7 +101,7 @@ class ValidEXTXBYTERANGEOrEXTXIFRAMESONLY(VersionMatchRuleBase):
         return self.version >= 4
 
 
-available_rules: List[Type[VersionMatchRuleBase]] = [
+available_rules: list[type[VersionMatchRuleBase]] = [
     ValidIVInEXTXKEY,
     ValidFloatingPointEXTINF,
     ValidEXTXBYTERANGEOrEXTXIFRAMESONLY,

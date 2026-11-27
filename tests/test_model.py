@@ -764,7 +764,7 @@ def test_create_sub_directories_with_relative_path(tmpdir, monkeypatch):
     expected_file_path = os.path.join(tmpdir, relative_path)
     assert os.path.exists(expected_file_path)
 
-    with open(expected_file_path, "r") as file:
+    with open(expected_file_path) as file:
         assert file.read().strip() == playlists.SIMPLE_PLAYLIST.strip()
 
 
@@ -1343,6 +1343,14 @@ def test_ll_playlist():
         + ':TYPE=PART,URI="http://localhost/test_base_path/filePart273.4.ts"'
     ) in obj.dumps()
     assert obj.preload_hint.base_uri == "http://localhost/test_base_uri"
+
+
+def test_ll_playlist_omitted_attributes():
+    # RFC 8216 4.4.5.4 states that even the required attribute LAST-MSN
+    # can be omitted in certain conditions.
+    obj = m3u8.M3U8(playlists.LOW_LATENCY_OMITTED_ATTRIBUTES)
+    text = obj.dumps()
+    assert '#EXT-X-RENDITION-REPORT:URI="rendition_1.m3u8"\n' in text
 
 
 def test_add_rendition_report_to_playlist():
